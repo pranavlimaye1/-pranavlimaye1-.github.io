@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pranav Limaye · Strategy & Partnerships</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black:  #0A0A0A;
+    --white:  #FFFFFF;
+    --gray1:  #F7F7F7;
+    --gray2:  #E8E8E8;
+    --gray3:  #999999;
+    --uber:   #000000;
+    --accent: #06C167; /* Uber green */
+    --sans:   'Inter', sans-serif;
+    --mono:   'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--white);
+    color: var(--black);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--gray2);
+    z-index: 100;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+  }
+
+  .nav-logo {
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+    color: var(--gray3);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--black); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 40px 60px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .hero-name {
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+
+  .hero-name .accent { color: var(--accent); }
+
+  .hero-desc {
+    font-size: 20px;
+    color: var(--gray3);
+    font-weight: 300;
+    max-width: 560px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .btn-primary:hover { background: #333; }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--black);
+    border: 1.5px solid var(--gray2);
+  }
+
+  .btn-secondary:hover { border-color: var(--black); }
+
+  /* ── STATS ── */
+  .stats {
+    background: var(--black);
+    color: var(--white);
+    padding: 60px 40px;
+  }
+
+  .stats-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+  }
+
+  .stat-num {
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.4;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 80px 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 48px;
+    line-height: 1.2;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    padding: 32px 0;
+    border-top: 1px solid var(--gray2);
+  }
+
+  .exp-item:last-child { border-bottom: 1px solid var(--gray2); }
+
+  .exp-meta { padding-top: 4px; }
+
+  .exp-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--gray3);
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+
+  .exp-company {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 4px;
+  }
+
+  .exp-type {
+    font-size: 12px;
+    color: var(--gray3);
+  }
+
+  .exp-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .exp-desc {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .exp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .exp-tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 2px;
+    background: var(--gray1);
+    color: #555;
+    font-weight: 500;
+  }
+
+  .exp-tag.green {
+    background: #E8F8EE;
+    color: #0A7A3B;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .skill-card {
+    border: 1px solid var(--gray2);
+    border-radius: 8px;
+    padding: 24px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .skill-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .skill-icon {
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+
+  .skill-name {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .skill-items {
+    font-size: 13px;
+    color: var(--gray3);
+    line-height: 1.6;
+  }
+
+  /* ── IMPACT ── */
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .impact-card {
+    background: var(--gray1);
+    border-radius: 8px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .impact-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+  }
+
+  .impact-num {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--black);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .impact-label {
+    font-size: 14px;
+    color: var(--gray3);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .impact-context {
+    font-size: 12px;
+    color: var(--gray3);
+    margin-top: 12px;
+    font-family: var(--mono);
+  }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--black);
+    color: var(--white);
+    padding: 80px 40px;
+    text-align: center;
+  }
+
+  .contact-inner { max-width: 600px; margin: 0 auto; }
+
+  .contact-title {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .contact-sub {
+    color: rgba(255,255,255,0.5);
+    font-size: 16px;
+    margin-bottom: 40px;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 4px;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--black);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 24px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer span {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    font-family: var(--mono);
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .hero { padding: 100px 20px 60px; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .exp-item { grid-template-columns: 1fr; gap: 8px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .impact-grid { grid-template-columns: 1fr; }
+    section { padding: 60px 20px; }
+    .stats { padding: 40px 20px; }
+    .contact-section { padding: 60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">PL<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Strategy · Partnerships · Operations</div>
+  <h1 class="hero-name">Pranav<br>Limaye<span class="accent">.</span></h1>
+  <p class="hero-desc">I turn complex business problems into clear decisions — building the partnerships, programs, and data systems that help organizations move faster and grow smarter.</p>
+  <div class="hero-cta">
+    <a href="#experience" class="btn btn-primary">View My Work ↓</a>
+    <a href="mailto:pranavlimaye1@gmail.com" class="btn btn-secondary">Get In Touch</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div>
+      <div class="stat-num">25%</div>
+      <div class="stat-label">Revenue growth driven through data-backed strategy</div>
+    </div>
+    <div>
+      <div class="stat-num">15–20%</div>
+      <div class="stat-label">Campaign ROI improvement through analytics</div>
+    </div>
+    <div>
+      <div class="stat-num">40%</div>
+      <div class="stat-label">Productivity lift via process & automation redesign</div>
+    </div>
+    <div>
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Years in B2B strategy, partnerships & operations</div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-tag">Where I've worked</div>
+  <h2 class="section-title">Experience</h2>
+  <div class="exp-grid">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-date">Mar 2026 – Present</div>
+        <div class="exp-company">Pilot Flying J</div>
+        <div class="exp-type">Account Management</div>
+      </div>
+      <div>
+        <div class="exp-title">Account Manager — Commercial Development</div>
+        <div class="exp-desc">Drive commercial growth through strategic partnership development, data-led territory strategy, and cross-functional program execution. Build and manage executive-level relationships, develop go-to-market roadmaps, and deliver performance dashboards that give leadership real-time strategic visibility.</div>
+        <div class="exp-tags">
+          <span class="exp-tag green">Partnership Management</span>
+          <span class="exp-tag green">OKR Management</span>
+          <span class="exp-tag">Salesforce</span>
+          <span class="exp-tag">Power BI</span>
+          <span class="exp-tag">Go-to-Market</span>
+          <span class="exp-tag">Executive Reporting</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-date">Sep 2024 – Mar 2026</div>
+        <div class="exp-company">Pilot Flying J</div>
+        <div class="exp-type">Sales Operations</div>
+      </div>
+      <div>
+        <div class="exp-title">SMB Account Sales Manager — Fleet Solutions</div>
+        <div class="exp-desc">Owned end-to-end B2B partnership lifecycle from onboarding through renewal. Built Salesforce-based pipeline forecasting systems, developed business reviews, and managed cross-functional stakeholder alignment to drive retention and expand account value.</div>
+        <div class="exp-tags">
+          <span class="exp-tag green">B2B Partnerships</span>
+          <span class="exp-tag green">Pipeline Forecasting</span>
+          <span class="exp-tag">Salesforce CRM</span>
+          <span class="exp-tag">Business Reviews</span>
+          <span class="exp-tag">Retention Strategy</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-date">Aug 2020 – May 2023</div>
+        <div class="exp-company">Maverick Events</div>
+        <div class="exp-type">Strategy Consulting</div>
+      </div>
+      <div>
+        <div class="exp-title">Marketing Strategist — Spectrum / AT&T</div>
+        <div class="exp-desc">Served as primary strategic partner lead for enterprise clients Spectrum and AT&T. Led end-to-end transformation engagements — conducting performance analysis, facilitating executive workshops, designing go-to-market strategies, and managing cross-functional Agile programs from concept to deployment.</div>
+        <div class="exp-tags">
+          <span class="exp-tag green">Enterprise Partnerships</span>
+          <span class="exp-tag green">Strategic Consulting</span>
+          <span class="exp-tag">Cross-Functional Leadership</span>
+          <span class="exp-tag">Agile / PRDs</span>
+          <span class="exp-tag">Executive Influencing</span>
+          <span class="exp-tag">ROI Measurement</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact" style="background: var(--gray1); max-width: 100%; padding: 80px 40px;">
+  <div style="max-width: 1000px; margin: 0 auto;">
+    <div class="section-tag">By the numbers</div>
+    <h2 class="section-title">Impact</h2>
+    <div class="impact-grid">
+      <div class="impact-card">
+        <div class="impact-num">25%</div>
+        <div class="impact-label">Revenue growth delivered through data-backed partnership strategy and executive-level account management</div>
+        <div class="impact-context">Maverick Events · Spectrum / AT&T</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-num">15–20%</div>
+        <div class="impact-label">Campaign ROI improvement through customer analytics, performance measurement, and strategic optimization</div>
+        <div class="impact-context">Maverick Events · Enterprise Clients</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-num">40%</div>
+        <div class="impact-label">Productivity gain via cross-functional Agile delivery, process redesign, and operational workflow automation</div>
+        <div class="impact-context">Maverick Events · Cross-functional Teams</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-num">40%</div>
+        <div class="impact-label">Faster feature delivery through Agile program management and streamlined stakeholder alignment</div>
+        <div class="impact-context">Maverick Events · Product & Engineering</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-tag">What I bring</div>
+  <h2 class="section-title">Skills & Tools</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🤝</div>
+      <div class="skill-name">Partnership Management</div>
+      <div class="skill-items">Strategic partner portfolios · Executive relationship building · Business reviews & QBRs · Renewal & expansion · Trusted advisor positioning</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">Analytics & Reporting</div>
+      <div class="skill-items">Salesforce CRM (Certified Admin) · Power BI · SQL · Excel · Executive dashboards · Market intelligence · KPI tracking</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🚀</div>
+      <div class="skill-name">Strategy & Operations</div>
+      <div class="skill-items">OKR management · Go-to-market strategy · Annual business planning · Process improvement · Operational cadence · Root cause analysis</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔗</div>
+      <div class="skill-name">Cross-Functional Leadership</div>
+      <div class="skill-items">Multi-stakeholder programs · Agile delivery · PRDs & roadmaps · Workshop facilitation · Change management · Global team alignment</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">💬</div>
+      <div class="skill-name">Executive Communication</div>
+      <div class="skill-items">Business cases · Strategic narratives · C-suite presentations · Consulting frameworks · Stakeholder influencing · Impact storytelling</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">Languages</div>
+      <div class="skill-items">English (fluent) · Hindi (fluent) · Marathi (fluent) · International work experience across B2B and enterprise environments</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <h2 class="contact-title">Let's work together.</h2>
+    <p class="contact-sub">Open to strategy, partnerships, and operations roles at high-growth companies.</p>
+    <div class="contact-links">
+      <a href="mailto:pranavlimaye1@gmail.com" class="contact-link">✉ pranavlimaye1@gmail.com</a>
+      <a href="https://linkedin.com/in/pranav-limaye" class="contact-link" target="_blank">in LinkedIn</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>Pranav Limaye · Dallas, TX · Open to Relocation</span>
+  <span>Strategy · Partnerships · Operations</span>
+</footer>
+
+</body>
+</html>
